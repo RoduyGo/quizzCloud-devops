@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Certified Cloud Practitioner - Premium Quiz</title>
+    
+    <!-- SEO Optimization -->
+    <meta name="description" content="Trang web ôn luyện trắc nghiệm chứng chỉ AWS Cloud Practitioner CLF-C02 song ngữ chất lượng cao.">
+    <meta name="author" content="Antigravity-IDE-App">
+    
+    <!-- Premium Fonts and CSS stylesheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ==========================================================================
+             SIDEBAR - SEARCH & QUESTIONS GRID DIRECTORY
+             ========================================================================== -->
+        <aside class="sidebar">
+            <!-- Brand & logo section -->
+            <div class="brand-section">
+                <div class="brand-icon">AWS</div>
+                <div>
+                    <h1 class="brand-title">AWS CLF-C02</h1>
+                    <div class="brand-subtitle">Premium Bilingual Quiz</div>
+                </div>
+            </div>
+            
+            <!-- Intelligent search box -->
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" class="search-input" placeholder="Tìm kiếm câu hỏi..." aria-label="Tìm kiếm câu hỏi">
+            </div>
+            
+            <!-- Questions grid navigation -->
+            <div class="nav-section">
+                <div class="nav-header">
+                    <span id="nav-header">Câu hỏi ôn tập</span>
+                </div>
+                <div class="question-grid-container">
+                    <div id="question-grid" class="question-grid" role="group" aria-label="Danh sách số câu hỏi">
+                        <!-- JS will inject question buttons here dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Legend status helper -->
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color unanswered"></div>
+                    <span>Chưa làm</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color correct"></div>
+                    <span>Đúng</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color incorrect"></div>
+                    <span>Sai</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color bookmark"></div>
+                    <span>Đánh dấu ★</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==========================================================================
+             MAIN CONTENT AREA - DASHBOARD STATS & QUIZ INTERACTIVE CARD
+             ========================================================================== -->
+        <main class="main-panel">
+            
+            <!-- Top Controls and Options Bar -->
+            <header class="topbar">
+                <h2 class="section-title">Bảng Ôn Luyện</h2>
+                <div class="controls-group">
+                    <!-- Chapter selection dropdown -->
+                    <select id="chapter-select" class="select-glass" title="Select Chapter" aria-label="Chọn chương ôn tập">
+                        <option value="all">📚 Tất cả các Đề (All)</option>
+                        <option value="1">📑 Đề 1</option>
+                        <option value="2">📑 Đề 2</option>
+                        <option value="3">📑 Đề 3</option>
+                        <option value="4">📑 Đề 4</option>
+                        <option value="5">📑 Đề 5</option>
+                        <option value="6">📑 Đề 6</option>
+                    </select>
+
+                    <!-- Quiz mode controller -->
+                    <select id="mode-select" class="select-glass" title="Chọn chế độ ôn luyện" aria-label="Chọn chế độ ôn luyện">
+                        <option value="sequential">📖 Làm lần lượt</option>
+                        <option value="shuffle">🔀 Trộn ngẫu nhiên</option>
+                        <option value="errors">❌ Câu làm sai</option>
+                        <option value="bookmarks">⭐ Đã đánh dấu</option>
+                    </select>
+                    
+                    <!-- Theme switcher -->
+                    <button id="theme-toggle" class="btn-glass" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+                        <span class="theme-toggle-icon">☀️</span>
+                    </button>
+                    
+                    <!-- Language switcher -->
+                    <button id="lang-toggle" class="btn-glass" title="Switch Language" aria-label="Switch Language">
+                        <span class="lang-toggle-icon">🇬🇧 EN</span>
+                    </button>
+                    
+                    <!-- Import JSON button -->
+                    <button id="import-btn" class="btn-glass" title="Nhập bộ câu hỏi mới" aria-label="Nhập bộ câu hỏi mới">
+                        <span>📥 Nhập JSON</span>
+                    </button>
+                    
+                    <!-- Reset progress button -->
+                    <button id="reset-btn" class="btn-glass" title="Làm lại từ đầu" aria-label="Làm lại từ đầu">
+                        <span>🔄 Làm lại</span>
+                    </button>
+                    
+                    <!-- Hidden file inputs for JSON upload -->
+                    <input type="file" id="file-input" accept=".json" style="display: none;">
+                </div>
+            </header>
+
+            <!-- Dashboard Stats Grid -->
+            <section class="stats-grid" aria-label="Thống kê học tập">
+                <div class="stat-card">
+                    <span class="stat-title">Tiến trình</span>
+                    <span id="stat-attempted" class="stat-value">0 / 0</span>
+                    <span class="stat-desc">Số câu đã làm</span>
+                </div>
+                <div class="stat-card correct">
+                    <span class="stat-title">Làm Đúng</span>
+                    <span id="stat-correct" class="stat-value">0</span>
+                    <span class="stat-desc">Số câu đúng</span>
+                </div>
+                <div class="stat-card incorrect">
+                    <span class="stat-title">Làm Sai</span>
+                    <span id="stat-incorrect" class="stat-value">0</span>
+                    <span class="stat-desc">Số câu sai</span>
+                </div>
+                <div class="stat-card accuracy">
+                    <span class="stat-title">Chính xác</span>
+                    <span id="stat-accuracy" class="stat-value">0%</span>
+                    <span class="stat-desc">Tỷ lệ trả lời đúng</span>
+                </div>
+                <div class="stat-card streak">
+                    <span class="stat-title">Chuỗi Đúng</span>
+                    <span id="stat-streak" class="stat-value">0</span>
+                    <span class="stat-desc">Chuỗi làm đúng liên tục</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-title">Thời gian</span>
+                    <span id="stat-time" class="stat-value">00:00</span>
+                    <span class="stat-desc">Thời gian đã học</span>
+                </div>
+            </section>
+
+            <!-- Quiz Interactive Card Container -->
+            <section class="quiz-wrapper">
+                <!-- Outer Progress indicator bar -->
+                <div class="progress-container">
+                    <div id="progress-fill" class="progress-bar"></div>
+                </div>
+
+                <!-- Core Quiz Card -->
+                <article id="quiz-card" class="quiz-card" aria-labelledby="question-text">
+                    <!-- Badge & Bookmark row -->
+                    <div class="question-header">
+                        <span id="q-badge" class="question-badge">Câu hỏi 0 / 0</span>
+                        <button id="bookmark-btn" class="bookmark-btn" title="Đánh dấu câu hỏi này" aria-label="Đánh dấu câu hỏi này">☆</button>
+                    </div>
+                    
+                    <!-- Question text block -->
+                    <h3 id="question-text" class="question-text">Đang tải bộ câu hỏi...</h3>
+                    
+                    <!-- Options container -->
+                    <div id="options-list" class="options-list" role="radiogroup" aria-label="Các phương án lựa chọn">
+                        <!-- JS will inject option buttons here -->
+                    </div>
+                    
+                    <!-- Feedback box displaying correct/incorrect explanations -->
+                    <div id="feedback-box" class="feedback-box" aria-live="polite"></div>
+                </article>
+
+                <!-- Navigation Controls bar -->
+                <footer class="nav-buttons">
+                    <button id="prev-btn" class="btn-glass" title="Quay lại câu trước (Phím ←)" aria-label="Quay lại câu trước">
+                        <span>← Quay Lại</span>
+                    </button>
+                    <button id="next-btn" class="btn-glass btn-primary" title="Tiếp theo câu sau (Phím →)" aria-label="Tiếp theo câu sau">
+                        <span>Tiếp Theo →</span>
+                    </button>
+                </footer>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Core Scripts - load questions data then application controller -->
+    <script src="questions-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
